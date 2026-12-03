@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20-Marks Sectioned Exam Paper (0.5 Mark Each)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #fff1f2 0%, #eef2ff 50%, #ecfeff 100%);
+      color: #0f172a;
+      padding: 26px 16px;
+      line-height: 1.6;
+    }
+
+    .paper {
+      max-width: 940px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.12);
+      border: 3px solid #4f46e5;
+    }
+
+    .header {
+      background: linear-gradient(120deg, #4338ca, #9333ea, #e11d48);
+      color: #ffffff;
+      padding: 26px 30px;
+      text-align: center;
+    }
+
+    .header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.98rem;
+      opacity: 0.96;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fef9c3;
+      border-bottom: 2px solid #eab308;
+      padding: 14px 26px;
+      font-weight: 600;
+      color: #713f12;
+    }
+
+    .meta-strip span {
+      background: #ffffff;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid #facc15;
+    }
+
+    .notice {
+      margin: 18px 26px 6px;
+      background: #fff7ed;
+      border-left: 5px solid #f97316;
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      color: #7c2d12;
+      font-size: 0.92rem;
+    }
+
+    .section {
+      margin: 22px 26px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .sec-1 { background: linear-gradient(90deg, #0d9488, #14b8a6); color: #ffffff; }
+    .sec-2 { background: linear-gradient(90deg, #d97706, #f59e0b); color: #ffffff; }
+    .sec-3 { background: linear-gradient(90deg, #2563eb, #3b82f6); color: #ffffff; }
+    .sec-4 { background: linear-gradient(90deg, #db2777, #ec4899); color: #ffffff; }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+
+    .sec-pill {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .sec-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .q-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .q-row:nth-child(even) {
+      background: #fdf4ff;
+    }
+
+    .q-text {
+      color: #1e293b;
+      font-size: 0.98rem;
+    }
+
+    .ch-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #3730a3;
+      margin-right: 6px;
+    }
+
+    .half-mark {
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #1e1b4b;
+      color: #fef08a;
+    }
+
+    table.match-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+      font-size: 0.95rem;
+    }
+
+    table.match-table th {
+      background: #fce7f3;
+      color: #831843;
+      padding: 10px 12px;
+      text-align: left;
+      border: 1px solid #f9a8d4;
+    }
+
+    table.match-table td {
+      padding: 9px 12px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    table.match-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 16px;
+      background: linear-gradient(90deg, #e0e7ff, #fae8ff, #fef3c7);
+      color: #1e1b4b;
+      font-weight: 700;
+      border-top: 2px solid #c7d2fe;
+    }
+  </style>
+</head>
+<body>
+  <div class="paper">
+    <div class="header">
+      <div class="badge">TS SCERT • CLASS IX SOCIAL STUDIES</div>
+      <h1>Sectioned Mixed Exam Paper (Ch. 7, 17 &amp; 18)</h1>
+      <p>10 Mixed Questions per Section • 0.5 Mark Each • 5 Marks per Section</p>
+    </div>
+
+    <div class="meta-strip">
+      <span><strong>Total Marks:</strong> 20 (4 × 5 Marks)</span>
+      <span><strong>Per Question:</strong> 0.5 Mark</span>
+      <span><strong>Total Questions:</strong> 40</span>
+    </div>
+
+    <div class="notice">
+      <strong>Textbook Scope Note:</strong> Among Chapters 7, 17, and 18, only <strong>Chapter 7 (Industries in India)</strong> appears in the provided textbook pages; Chapters 17 and 18 are listed in the contents without their chapter pages included. All four sections mix items from Chapters 7, 17, and 18 with <strong>0.5 mark</strong> per item.
+    </div>
+
+    <!-- SECTION I -->
+    <div class="section">
+      <div class="sec-head sec-1">
+        <span>Section I: True or False</span>
+        <span class="sec-pill">5 Marks (10 × 0.5 Mark)</span>
+      </div>
+      <div class="sec-body">
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>1.</strong> Under British colonial rule, India's traditional craft industries were encouraged to expand freely without competition from British mill-made goods.</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 17</span><strong>2.</strong> Universal adult franchise grants voting rights to adult citizens without discrimination.</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>3.</strong> Iron ore, coking coal, and limestone are used in the iron and steel industry in roughly a 4:2:1 ratio.</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 18</span><strong>4.</strong> Democracy is a static system that never changes or develops once elections are held.</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>5.</strong> The textile industry is the only industry in India that is self-reliant and complete across its value chain from raw material to garments.</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 17</span><strong>6.</strong> People's movements and struggles have played no role in expanding democratic rights historically.</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>7.</strong> Bauxite is the primary raw material used in aluminium smelting.</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 18</span><strong>8.</strong> Citizen participation and accountability are essential features of a healthy democracy.</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>9.</strong> After the 1990s industrial policy changes, government controls and licensing were made stricter for new entrepreneurs.</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>10.</strong> India is the world's largest producer of raw jute and jute goods.</div><span class="half-mark">0.5 Mark</span></div>
+      </div>
+    </div>
+
+    <!-- SECTION II -->
+    <div class="section">
+      <div class="sec-head sec-2">
+        <span>Section II: Match the Following</span>
+        <span class="sec-pill">5 Marks (10 × 0.5 Mark)</span>
+      </div>
+      <div class="sec-body">
+        <table class="match-table">
+          <thead>
+            <tr>
+              <th style="width: 7%;">No.</th>
+              <th style="width: 41%;">Column A (Mixed Ch. 7, 17 &amp; 18)</th>
+              <th style="width: 40%;">Column B (Matches)</th>
+              <th style="width: 12%;">Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>First successful cotton textile mill (1854)</td><td><strong>A.</strong> 1990s policy shift relaxing industrial controls</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>2</strong></td><td>First jute mill at Rishra (1859)</td><td><strong>B.</strong> Voting right for all eligible adult citizens</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>3</strong></td><td>First cement plant in India (1904)</td><td><strong>C.</strong> Mumbai</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>4</strong></td><td>Liberalisation</td><td><strong>D.</strong> Near Kolkata</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>5</strong></td><td>Electronic capital of India</td><td><strong>E.</strong> Chennai</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>6</strong></td><td>Hugli basin</td><td><strong>F.</strong> Bengaluru</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>7</strong></td><td>Universal adult franchise</td><td><strong>G.</strong> Concentration of jute mills in West Bengal</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>8</strong></td><td>Representative democracy</td><td><strong>H.</strong> Ongoing growth of equality, rights, and participation</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>9</strong></td><td>Democracy as an evolving idea</td><td><strong>I.</strong> Citizens elect representatives to govern on their behalf</td><td><strong>0.5</strong></td></tr>
+            <tr><td><strong>10</strong></td><td>Democratic accountability</td><td><strong>J.</strong> Rulers remain answerable to the people and constitution</td><td><strong>0.5</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECTION III -->
+    <div class="section">
+      <div class="sec-head sec-3">
+        <span>Section III: Key Terms</span>
+        <span class="sec-pill">5 Marks (10 × 0.5 Mark)</span>
+      </div>
+      <div class="sec-body">
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>1.</strong> <strong>Basic goods industries</strong></div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>2.</strong> <strong>Consumer goods</strong></div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>3.</strong> <strong>Infrastructure facilities</strong></div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>4.</strong> <strong>Liberalisation</strong></div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>5.</strong> <strong>Per capita consumption</strong></div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>6.</strong> <strong>Self-sufficiency</strong></div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 17</span><strong>7.</strong> <strong>Expansion of democracy</strong></div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 17</span><strong>8.</strong> <strong>Universal adult franchise</strong></div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 18</span><strong>9.</strong> <strong>Political equality</strong></div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 18</span><strong>10.</strong> <strong>Democratic participation</strong></div><span class="half-mark">0.5 Mark</span></div>
+      </div>
+    </div>
+
+    <!-- SECTION IV -->
+    <div class="section">
+      <div class="sec-head sec-4">
+        <span>Section IV: Question and Answers</span>
+        <span class="sec-pill">5 Marks (10 × 0.5 Mark)</span>
+      </div>
+      <div class="sec-body">
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>1.</strong> Why did the Indian government take up the responsibility of setting up basic goods industries after Independence?</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>2.</strong> Name any two factors that influence the location of an industry.</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>3.</strong> Why are most jute mills in India located along the Hugli river in West Bengal?</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>4.</strong> Why has the sugar industry recently shown a tendency to shift toward southern and western states such as Maharashtra?</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>5.</strong> How did automation in large industries affect employment growth after the new industrial policies?</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 7</span><strong>6.</strong> Mention any two ways industrial activities cause environmental pollution.</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 17</span><strong>7.</strong> How does extending voting rights to more citizens strengthen the expansion of democracy?</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 17</span><strong>8.</strong> Why do people's movements matter in the history of democracy?</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 18</span><strong>9.</strong> Why is democracy described as an evolving idea rather than a finished product?</div><span class="half-mark">0.5 Mark</span></div>
+        <div class="q-row"><div class="q-text"><span class="ch-badge">Ch. 18</span><strong>10.</strong> How can citizens make a democracy more meaningful in everyday public life?</div><span class="half-mark">0.5 Mark</span></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      4 Sections × 10 Questions × 0.5 Mark = 20 Marks Total
+    </div>
+  </div>
+</body>
+</html>
